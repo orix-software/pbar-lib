@@ -1,3 +1,8 @@
 *.o
 *.lib
 build/
+bpmtmp/
+orixlibs/
+*.tgz
+*.tar
+*.opk
