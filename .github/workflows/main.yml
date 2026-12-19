@@ -135,6 +135,14 @@ jobs:
           # chmod 755 ~/bin/bpm && export PATH=$PATH:~/bin
           ls -l && ls -l .. && ls -l ~/bin/ && mv cc65 ../ && mv orix-software ../ && mv orix-sdk ../ && mv md2hlp ../ && mv bpm ../
 
+      # zx02 is needed by bpm publish to build the .opk package (not available with apt)
+      - name: Install zx02
+        run: |
+          git clone --depth 1 https://github.com/dmsc/zx02.git ../zx02
+          make -C ../zx02
+          test -x ../zx02/build/zx02
+          realpath ../zx02/build >> $GITHUB_PATH
+
       - name: Compile project
         run: |
           if [ -f "bpm.tml" ]; then
