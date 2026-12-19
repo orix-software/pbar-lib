@@ -1,0 +1,43 @@
+[[bin]]
+name = "pbardemo"
+path_pbardemo = "example/pbardemo.c"
+
+[package]
+name = "pbarlib"
+version = "2026.6"
+authors = [ "jede",]
+license = ""
+edition = "2018"
+cpu = "6502"
+docsfolder = "mkdocs/docs/"
+readme = "README.md"
+repository = "https://github.com/orix-software/pbar-lib"
+documentation = "https://orix-software.github.io/pbar-lib/"
+description = "Progress bar library for Orix"
+homepage = "https://orix-software.github.io/pbar-lib/"
+buildfolder = "build"
+packagetype = "tgz"
+codetype = "lib"
+templatecode = ""
+pathsrc = "src"
+oricutron_replace_autoboot_run = "True"
+asm_bin_tpl_version = "2024.4"
+asm_rom_tpl_version = "2024.4"
+orixsdk_version = "2023.3.0"
+default_github_action_version = "2025.4"
+default_generatedoc_version = "2026.4.8"
+orix_minimal_kernel_version = "2024.1"
+orix_run_pre_script = ""
+md2hlp = "yes"
+enable_publish = "True"
+enable_build = "True"
+rom_compatible = "False"
+lib = "True"
+web_doc_command = ""
+mike_management = "False"
+
+[dependencies]
+
+[dynamiclibs]
+
+[srcfolders]

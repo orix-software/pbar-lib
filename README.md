@@ -2,11 +2,40 @@
 
 ![](img/pbar_execute.png)
 
-example folder contains a pbar.c example program
+example folder contains :
+
+* pbar.c : a minimal example
+* pbardemo.c : a demo of all types of progress bar (start it with `bpm run`)
+
+## Types of progress bar
+
+| Constant | Value | Display |
+| --- | --- | --- |
+| `PBAR_TYPE_SLIDE_EQUAL` | 1 | `\|=====>42%` |
+| `PBAR_TYPE_SLIDE_HASH` | 2 | `\|######42%` |
+| `PBAR_TYPE_SLIDE_BLOCK` | 3 | same as `SLIDE_HASH`, with solid blocks (inverse video) |
+| `PBAR_TYPE_FRAME` | 4 | `[######.......]42%` |
+| `PBAR_TYPE_SPINNER` | 5 | `/ 42%` (rotating char) |
+| `PBAR_TYPE_SPEED` | 6 | `[########............]42%    12kb/sec` |
+
+An unknown type is displayed as `PBAR_TYPE_SLIDE_EQUAL`. `pbarInit` returns NULL if there is no memory left.
+
+### Speed (PBAR_TYPE_SPEED)
+
+The program computes its speed and gives it with `void pbarSetSpeed(unsigned int speed, struct pbar *ptr)`. It can be called at any time between `pbarInit` and `pbarEnd`, the last value stays displayed at the end. It does nothing for the other types.
+
+```c
+progressbar = pbarInit(PBAR_TYPE_SPEED);
+// For each block received :
+pbarRun(3, progressbar);
+pbarSetSpeed(120, progressbar); // Displays 120kb/sec
+```
+
+In assembly, the speed is in RESB (16 bits), and the ptr of the pbar struct in A and X.
 
 ## informations for C
 
-This returns a pbar ptr struct (a malloc to the Orix kernel), arg is the type of the pbar, for instance one pbar type is available
+This returns a pbar ptr struct (a malloc to the Orix kernel), arg is the type of the pbar (see the types above)
 
  * struct pbar *pbarInit(unsigned char pbartype);
 
@@ -21,14 +50,10 @@ pbarEnd finishes the bar and free the pbar ptr
 
 ## information in ASM
 
-A contains the type of the progressbar (not used yet), must be initialized with PBAR_TYPE_SLIDE_EQUAL
-X = 3 (step but not used)
-Y = 0 (not used, but Y must be set to 0)
+A contains the type of the progressbar (PBAR_TYPE_*)
 
 ```ca65
 lda         #PBAR_TYPE_SLIDE_EQUAL
-ldx         #3
-ldy         #0
 jsr         pbarInit
 ```
 
